@@ -23,7 +23,7 @@
 
 ### Postponed
 
-- :warning: Parse and validate Payment disclosures - it should be part of the [Milestone 4] as it is part of the transaction from my understanding and transaction parsing is part of that milestone. [Also this functionality is not currently exposed by `librustzcash` as it is deprecated](https://github.com/zcash/librustzcash/issues/758).
+- :warning: Parse and validate Payment disclosures - This functionality [is not currently exposed by `librustzcash`](https://github.com/zcash/librustzcash/issues/758) so it won't be possible to implement it during the RFP implementation.
 - :warning: Verify Payment disclosures - See above
 - :warning: Parse Payment requests - See above
 - :interrobang: Get a fee rate - there is no reasonable type that this function can return as floating point is **not** reasonable value
