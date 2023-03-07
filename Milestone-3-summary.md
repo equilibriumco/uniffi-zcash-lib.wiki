@@ -40,7 +40,7 @@ With the issues mentioned above moved to new milestone.
 
 During work on this milestone we have found that there are some issues with transitioning structures between different UniFFI projects in case of Ruby and Python (and potentially other dynamically typed languages in future). It also could cause some issues with version mismatches and would needlessly extend compilation times for complex projects (as we would need to compile `librustzcash` library multiple times). Instead the proposed solution is to merge all projects into single huge project that will expose everything. It has some maintenance drawbacks (most importantly - huge UDL file, but we already work on an approach to split it into smaller pieces that will be reconstructed later). This should solve all of the mentioned issues.
 
-See issue #57 for details
+See issue [#57](https://github.com/eigerco/uniffi-zcash-lib/issues/57) for details
 
 #### Discussion about providing idiomatic facade for each language
 
