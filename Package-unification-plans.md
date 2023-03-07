@@ -25,3 +25,5 @@ This would partially mitigate the requirement of the serialisation, but it expos
 With single big package it may become harder to navigate and maintain `.udl` file as it grows. Fortunately for us we have found that there is easy way to mitigate this problem on Rust side, as we can use public exports in generated code easily, which gives us the capability to simply split the Rust code into modules.
 
 For `.udl` we have come up with an idea of having some kind of "preprocessor" that will be ran by `build.rs` script that will concatenate multiple `.udl` files before build. That will allow us to provide simple way to manage that codebase while keeping everything in single package.
+
+[Milestone 3]: https://github.com/eigerco/uniffi-zcash-lib/milestone/2
