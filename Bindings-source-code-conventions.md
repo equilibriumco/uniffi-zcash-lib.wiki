@@ -1,5 +1,3 @@
-# Bindings source code conventions
-
 While modifying bindings source code, please stick to the following conventions.
 
 ## Use simple tuple structs:
