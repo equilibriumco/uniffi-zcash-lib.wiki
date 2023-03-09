@@ -1,4 +1,4 @@
-While modifying bindings source code, please stick to the following conventions.
+When modifying bindings source code, please stick to the following conventions.
 
 ## Use simple tuple structs:
 This:
