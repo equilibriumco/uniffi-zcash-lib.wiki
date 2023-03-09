@@ -14,7 +14,7 @@ pub struct ZcashDiversifier {
 ```
 
 ## Import and use name directly
-Considering code split, I believe we can get away with simply doing this:
+When possible (no name clashing): 
 ```rust
 use zcash_primitives::legacy::TransparentAddress;
 
