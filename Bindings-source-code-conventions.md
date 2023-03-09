@@ -44,7 +44,7 @@ interface ZcashOrchardDiversifier {
 **Unless** it's the *only* constructor - then use `new` in bindings Rust code and `.udl`. 
 
 ### Constructors returning optional 
-Constructors returning `Option` - use `Result` in bindings and `ZcashError` in `.udl` (chose or create a new error that seems most appropriate) - `uniffi-rs` does not support constructors returning optional types.
+Constructors returning `Option` - use `Result` in bindings and `ZcashError` in `.udl` (chose or create a new error that seems the most appropriate) - `uniffi-rs` does not support constructors returning optional types.
 ```
 interface ZcashAccountPrivKey {
 
