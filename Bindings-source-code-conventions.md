@@ -41,7 +41,7 @@ interface ZcashOrchardDiversifier {
   constructor(sequence<u8> bytes);
 };
 ```
-**Unless** it's the *only* constructor - then use `new` in bindings Rust code and `.udl`. 
+**Unless** it's the *only* constructor - then use `new` in bindings Rust code and `constructor` without `Name` attribute in `.udl`. 
 
 ### Constructors returning optional 
 Constructors returning `Option` - use `Result` in bindings and `ZcashError` in `.udl` (chose or create a new error that seems the most appropriate) - `uniffi-rs` does not support constructors returning optional types.
