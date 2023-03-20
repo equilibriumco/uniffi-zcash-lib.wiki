@@ -53,3 +53,49 @@ interface ZcashAccountPrivKey {
   [Name=from_bytes, Throws=ZcashError]
   constructor(sequence<u8> data);
 ```
+
+## Methods returning tuples
+
+We cannot return tuples in `UDL` files. The workaround for representing this case
+is to return a struct (dictionary in the UDL file) that will hold the same elements as the original tuple. As a convention, the name of the struct will be `ZcashElement1Element2`. Lets see an example:
+
+### Original API
+```rust
+pub fn ovks_for_shielding(&self) -> (InternalOvk, ExternalOvk) {
+//...
+}
+```
+### UDL file
+```bash
+interface ZcashAccountPubKey {
+  // ...
+  ZcashInternalOvkExternalOvk ovks_for_shielding();sssss
+  // ...
+};
+
+dictionary ZcashInternalOvkExternalOvk {
+    ZcashInternalOvk internal_ovk;
+    ZcashExternalOvk external_ovk;
+};
+```
+
+### Our Rust wrapper API
+```rust
+pub fn ovks_for_shielding(&self) -> ZcashInternalOvkExternalOvk {
+//...
+}
+
+pub struct ZcashInternalOvkExternalOvk {
+    pub internal_ovk: Arc<ZcashInternalOvk>,
+    pub external_ovk: Arc<ZcashExternalOvk>,
+}
+
+impl From<(InternalOvk, ExternalOvk)> for ZcashInternalOvkExternalOvk {
+    fn from((internal_ovk, external_ovk): (InternalOvk, ExternalOvk)) -> Self {
+        ZcashInternalOvkExternalOvk {
+            internal_ovk: Arc::new(internal_ovk.into()),
+            external_ovk: Arc::new(external_ovk.into()),
+        }
+    }
+}
+```
