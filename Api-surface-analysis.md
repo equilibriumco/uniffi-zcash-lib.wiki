@@ -1,5 +1,3 @@
-# Api surface analysis
-
 This wiki page is reserved for sharing all our knowledge about the most relevant parts of the Zcash [librustzcash](https://github.com/zcash/librustzcash) . Usually some analysis work is needed in order to proceed with later implementations. 
 
 See the api [status document](https://github.com/eigerco/uniffi-zcash-lib/blob/main/STATUS.md) for updated info about current API implementation status.
