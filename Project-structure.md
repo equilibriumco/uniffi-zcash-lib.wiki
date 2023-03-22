@@ -1,4 +1,4 @@
-After some iterations, we reached what seems a good, maintainable project structure. On this document we will analyse how the code its being structured and why. The following tree illustrates the relevant parts of the current project structure:
+After some iterations, we reached what seems a good, maintainable project structure. On this document we will analyse how the code is being structured and why. The following tree illustrates the relevant parts of the current project structure:
 
 ```bash
 .
@@ -21,11 +21,11 @@ After some iterations, we reached what seems a good, maintainable project struct
 
 Lets describe a bit the above tree:
 
-* `lib/uniffi-bindgen` - This crate hosts the Mozilla UniFFI `bindgen` CLI. They dont provide anymore a pre-built binary, so this crate its directly invoked when needed as a binary application.
+* `lib/uniffi-bindgen` - This crate hosts the Mozilla UniFFI `bindgen` CLI. They don't provide anymore a pre-built binary, so this crate is  invoked directly when needed as a binary application.
 * `lib/uniffi-zcash` - Here is where all our `FFI` code resides. Most of the work is taking place here. We will analyse this in depth later.
 * `STATUS.md` - A feature matrix summarising the status of the API implementation. Currently all additions in PRs are marking the job done here. It also allows developers to sync the work.
 
-All the FFI exposed code is under the same crate, `lib/uniffi-zcash`. This is due to a limitation; The [external types feature](https://mozilla.github.io/uniffi-rs/udl/ext_types_external.html#foreign-bindings) that would allow us to import external stuff, its not currently available in all target languages, as we documented in the [milestone 3 notes](https://github.com/eigerco/uniffi-zcash-lib/wiki/Milestone-3-summary#merging-projects). Lets see the approximate structure of the `lib/uniffi-zcash` folder:
+All the FFI exposed code is under the same crate, `lib/uniffi-zcash`. This is due to a limitation; The [external types feature](https://mozilla.github.io/uniffi-rs/udl/ext_types_external.html#foreign-bindings) that would allow us to import external stuff, is not currently available in all target languages, as we documented in the [milestone 3 notes](https://github.com/eigerco/uniffi-zcash-lib/wiki/Milestone-3-summary#merging-projects). Lets see the approximate structure of the `lib/uniffi-zcash` folder:
 
 ```bash
 .
@@ -103,5 +103,5 @@ mod secp256k1;
 pub use self::secp256k1::*;
 ```
 
-The above code means we need to bring all the types to the root namespace, or the Mozilla UNIFFi would not be able to find the types. Its not perfect, as it forces us to have verbose type names like `ZcashOrchardIncomingViewingKey`, but this currently provides separation of the different parts and avoids conflicts when multiple developers are working in the project. For API users, currently this means a flat estructure in which every type is at the same level. This could change whenever [we find a proper alternative](https://github.com/eigerco/uniffi-zcash-lib/issues/47).
+The above code means we need to bring all the types to the root namespace, or the Mozilla UNIFFi would not be able to find the types. Its not perfect, as it forces us to have verbose type names like `ZcashOrchardIncomingViewingKey`, but this currently provides separation of the different parts and avoids conflicts when multiple developers are working in the project. For API users, currently this means a flat estructure in which every type is placed at the same level. This could change whenever [we find a proper alternative](https://github.com/eigerco/uniffi-zcash-lib/issues/47).
 
