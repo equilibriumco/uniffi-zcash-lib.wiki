@@ -99,3 +99,6 @@ impl From<(InternalOvk, ExternalOvk)> for ZcashInternalOvkExternalOvk {
     }
 }
 ```
+## Conversions using `From` traits
+
+Sometimes conversions among different objects are being done by implementing the `From` trait. But this is not available for users of other programming languages. Whenever we want to explicitly expose this behaviour to the user, we will extend the API creeating methods like `to_*()` which might make use of the `From` traits under the hood.
