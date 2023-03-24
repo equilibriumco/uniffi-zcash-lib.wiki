@@ -12,14 +12,11 @@
 - :white_check_mark: Parse and validate a Transparent T-address - `ZcashTransparentAddress::parse` function
 - :white_check_mark: Get Unified Address from Z- or T- address - mentioned above `ZcashUnifiedAddress#new`
 - :white_check_mark: Produce Payment requests - `ZcashPayment` dictionary/struct is available as well as all subtypes
+- :white_check_mark: Create a new Unified Address from an Account
 
 ### Extras
 - Existing code was modified to utilize `uniffi-rs` [interface/object](https://mozilla.github.io/uniffi-rs/udl/interfaces.html) feature
 - There is `elixir/` directory in the root of the project that provide example of an Elixir wrapper. It is just PoC that is not currently worked on
-
-### In progress/partially done
-
-- :children_crossing: Create a new Unified Address from an Account - available in `uniffi_wallet_ops` but that is not fully compatible with `uniffi_backend_keys` it will be merged into single project and then it will be fully done.
 
 ### Postponed
 
