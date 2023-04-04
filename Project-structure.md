@@ -103,5 +103,5 @@ mod secp256k1;
 pub use self::secp256k1::*;
 ```
 
-The above code means we need to bring all the types to the root namespace, or the Mozilla UNIFFi would not be able to find the types. Its not perfect, as it forces us to have verbose type names like `ZcashOrchardIncomingViewingKey`, but this currently provides separation of the different parts and avoids conflicts when multiple developers are working in the project. For API users, currently this means a flat estructure in which every type is placed at the same level. This could change whenever [we find a proper alternative](https://github.com/eigerco/uniffi-zcash-lib/issues/47).
+The above code means we need to bring all the types to the root namespace, or the Mozilla UNIFFi would not be able to find the types. Its not perfect, as it forces us to have verbose type names like `ZcashOrchardIncomingViewingKey`, but this currently provides separation of the different parts and avoids conflicts when multiple developers are working in the project. For API users, currently this means a flat structure in which every type is placed at the same level. This could change whenever [we find a proper alternative](https://github.com/eigerco/uniffi-zcash-lib/issues/47).
 
