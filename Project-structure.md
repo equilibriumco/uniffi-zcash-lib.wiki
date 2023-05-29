@@ -2,28 +2,24 @@ After some iterations, we reached what seems a good, maintainable project struct
 
 ```bash
 .
+├── CONTRIBUTING.md
 ├── docker
-│   └── Dockerfile
+│   └── Dockerfile
 ├── lib
-│   ├── Cargo.lock
-│   ├── Cargo.toml
-│   ├── uniffi-bindgen
-│   └── uniffi-zcash
-│       ├── build.rs
-│       ├── Cargo.toml
-│       ├── src
-│       ├── tests
-│       └── uniffi.toml
+│   ├── uniffi-bindgen
+│   ├── uniffi-zcash
+│   ├── uniffi-zcash-cli
+│   └── uniffi-zcash-test
 ├── LICENSE
-├── README.md
-└── STATUS.md
+└── README.md
 ```
 
 Lets describe a bit the above tree:
 
 * `lib/uniffi-bindgen` - This crate hosts the Mozilla UniFFI `bindgen` CLI. They don't provide anymore a pre-built binary, so this crate is  invoked directly when needed as a binary application.
 * `lib/uniffi-zcash` - Here is where all our `FFI` code resides. Most of the work is taking place here. We will analyse this in depth later.
-* `STATUS.md` - A feature matrix summarising the status of the API implementation. Currently all additions in PRs are marking the job done here. It also allows developers to sync the work.
+* `lib/uniffi-zcash-cli` - The internal repo workflows management tool.
+* `lib/uniffi-zcash-test` - Testing related tools.
 
 All the FFI exposed code is under the same crate, `lib/uniffi-zcash`. This is due to a limitation; The [external types feature](https://mozilla.github.io/uniffi-rs/udl/ext_types_external.html#foreign-bindings) that would allow us to import external stuff, is not currently available in all target languages, as we documented in the [milestone 3 notes](https://github.com/eigerco/uniffi-zcash-lib/wiki/Milestone-3-summary#merging-projects). Lets see the approximate structure of the `lib/uniffi-zcash` folder:
 
