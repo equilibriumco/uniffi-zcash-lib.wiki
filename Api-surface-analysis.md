@@ -10,7 +10,7 @@ Names in the following diagrams could change the original name of the current ob
   * SK - Spending Key
   * OVK - Outgoing Viewing Key
   * IVK -  Incoming Viewing Key
-  * Names which are prefixed with `Zcash` correspond to the nomenclature chosen in our `FFI` code. See our [code conventions page](https://github.com/eigerco/uniffi-zcash-lib/wiki/Bindings-source-code-conventions) for more information on this.
+  * Names which are prefixed with `Zcash` correspond to the nomenclature chosen in our `FFI` code. See our [code conventions page](../Bindings-source-code-conventions) for more information on this.
 
 We are currently making use of `ZcashUnifiedSpendingKey` and `ZcashUnifiedFullViewingKey` `unified objects`, which can be used to obtain derivations for all the key types (Transparent, Sapling, Orchard), thats where the `*Unified*` name comes from. That means that:
 
