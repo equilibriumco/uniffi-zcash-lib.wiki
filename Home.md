@@ -6,7 +6,7 @@ If you are new to the project and want to get a quick idea, a recommended tour w
 
 1. The [manuals](./Manuals) per each language.
 
-## For constributors
+## For contributors
 
 2. Check the [project structure](./Project-structure) wiki page.
 2. Then have a read to our [code conventions](./Bindings-source-code-conventions).
