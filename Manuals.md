@@ -8,23 +8,23 @@ The FFI layer doesn't full coverage of the entire librustzcash API. Its an estim
 
 ## <a href="pre-requisites"></a> Pre-requisites
 
-Before going through each language examples, its assumed a [minimal language tools configuration](../../blob/master/CONTRIBUTING.md##-local-environment-setup) and a minimal project setup is present. For the later, examples can be found in the project templates folder which are being used by our [CLI](../blob/master/lib/uniffi-zcash-cli/README.md) for testing the packages:
+Before going through each language examples, its assumed a [minimal language tools configuration](../blob/master/CONTRIBUTING.md##-local-environment-setup) and a minimal project setup is present. For the later, examples can be found in the project templates folder which are being used by our [CLI](../blob/master/lib/uniffi-zcash-cli/README.md) for testing the packages:
 
-* [Python](../../blob/master/lib/uniffi-zcash-cli/templates/python_test_app)
-* [Ruby](../../blob/master/lib/uniffi-zcash-cli/templates/ruby_test_app)
-* [Kotlin](../../blob/master/lib/uniffi-zcash-cli/templates/kotlin_test_app)
-* [Swift](../../blob/master/lib/uniffi-zcash-cli/templates/swift_test_app)
+* [Python](../blob/master/lib/uniffi-zcash-cli/templates/python_test_app)
+* [Ruby](../blob/master/lib/uniffi-zcash-cli/templates/ruby_test_app)
+* [Kotlin](../blob/master/lib/uniffi-zcash-cli/templates/kotlin_test_app)
+* [Swift](../blob/master/lib/uniffi-zcash-cli/templates/swift_test_app)
 
 If its intended to interact with `Sapling` transactions, its needed to download the `Sapling` crypto setup. For doing that there are multiple options:
 
-* Invoke this repository [CLI](../../blob/master/lib/uniffi-zcash-cli/README.md) setup commands, that will place the params in your home dir automatically. The Zcash code will look for it if on that place if default location based local provers are selected. See the [local prover interface](../../blob/master/lib/uniffi-zcash/src/zcash_proofs/prover.rs) for more details.
+* Invoke this repository [CLI](../blob/master/lib/uniffi-zcash-cli/README.md) setup commands, that will place the params in your home dir automatically. The Zcash code will look for it if on that place if default location based local provers are selected. See the [local prover interface](../blob/master/lib/uniffi-zcash/src/zcash_proofs/prover.rs) for more details.
 
   ```bash
   $ cargo run -p uniffi-zcash-cli setup saplingparams
   ```
 
-* Indicate the paths to the params files in runtime, by using the [local prover interface](../../blob/master/lib/uniffi-zcash/src/zcash_proofs/prover.rs) , which is available in all binding generated languages.
-* Pass the bytes to the Indicate the paths to the params files in runtime, by using the [local prover interface](../../blob/master/lib/uniffi-zcash/src/zcash_proofs/prover.rs) , which is available in all binding generated languages.
+* Indicate the paths to the params files in runtime, by using the [local prover interface](../blob/master/lib/uniffi-zcash/src/zcash_proofs/prover.rs) , which is available in all binding generated languages.
+* Pass the bytes to the Indicate the paths to the params files in runtime, by using the [local prover interface](../blob/master/lib/uniffi-zcash/src/zcash_proofs/prover.rs) , which is available in all binding generated languages.
 
 ## <a href="key-derivation"></a> Key derivation
 
