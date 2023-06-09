@@ -2,13 +2,13 @@ Following sections will try to provide basic understanding on how the bindings l
 
 Its not the intention of this manuals to fully go into the understanding of the zcash protocol. For that, we recommend the [official protocol specification](https://zips.z.cash/protocol/protocol.pdf). Also, the [Api surface analysis](./Api-surface-analysis) section can help on getting some more knowledge.
 
-The FFI layer doesn't full coverage of the entire librustzcash API. Its an estimation of the elements that we understand should be used more frequently. If your case is not implemented and you think it should, we recommend to read our [contributing guidelines](../../blobl/master/CONTRIBUTING.md).
+The FFI layer doesn't full coverage of the entire librustzcash API. Its an estimation of the elements that we understand should be used more frequently. If your case is not implemented and you think it should, we recommend to read our [contributing guidelines](../../blob/master/CONTRIBUTING.md).
 
 `Sprout` transactions are out of the target of this project.
 
 ## <a href="pre-requisites"></a> Pre-requisites
 
-Before going through each language examples, its assumed a [minimal language tools configuration](../../blob/master/CONTRIBUTING.md##-local-environment-setup) and a minimal project setup is present. For the later, examples can be found in the project templates folder which are being used by our [CLI](../../blob/master/zcash-uniffi-cli/README.md) for testing the packages:
+Before going through each language examples, its assumed a [minimal language tools configuration](../../blob/master/CONTRIBUTING.md##-local-environment-setup) and a minimal project setup is present. For the later, examples can be found in the project templates folder which are being used by our [CLI](../../blob/master/lib/uniffi-zcash-cli/README.md) for testing the packages:
 
 * [Python](../../blob/master/lib/uniffi-zcash-cli/templates/python_test_app)
 * [Ruby](../../blob/master/lib/uniffi-zcash-cli/templates/ruby_test_app)
@@ -17,7 +17,7 @@ Before going through each language examples, its assumed a [minimal language too
 
 If its intended to interact with `Sapling` transactions, its needed to download the `Sapling` crypto setup. For doing that there are multiple options:
 
-* Invoke this repository [CLI](../../blob/master/zcash-uniffi-cli/README.md) setup commands, that will place the params in your home dir automatically. The Zcash code will look for it if on that place if default location based local provers are selected. See the [local prover interface](../../blob/master/lib/uniffi-zcash/src/zcash_proofs/prover.rs) for more details.
+* Invoke this repository [CLI](../../blob/master/lib/uniffi-zcash-cli/README.md) setup commands, that will place the params in your home dir automatically. The Zcash code will look for it if on that place if default location based local provers are selected. See the [local prover interface](../../blob/master/lib/uniffi-zcash/src/zcash_proofs/prover.rs) for more details.
 
   ```bash
   $ cargo run -p uniffi-zcash-cli setup saplingparams
