@@ -8,7 +8,7 @@ The FFI layer doesn't full coverage of the entire librustzcash API. Its an estim
 
 ## <a href="pre-requisites"></a> Pre-requisites
 
-Before going through each language examples, its assumed a [minimal language tools configuration](../blob/master/CONTRIBUTING.md##-local-environment-setup) and a minimal project setup is present. For the later, examples can be found in the project templates folder which are being used by our [CLI](../blob/master/lib/uniffi-zcash-cli/README.md) for testing the packages:
+Before going through each language examples, its assumed a [minimal language tools configuration](../blob/master/CONTRIBUTING.md#-local-environment-setup) and a minimal project setup is present. For the later, examples can be found in the project templates folder which are being used by our [CLI](../blob/master/lib/uniffi-zcash-cli/README.md) for testing the packages:
 
 * [Python](../blob/master/lib/uniffi-zcash-cli/templates/python_test_app)
 * [Ruby](../blob/master/lib/uniffi-zcash-cli/templates/ruby_test_app)
