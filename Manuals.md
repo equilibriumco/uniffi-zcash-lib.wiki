@@ -1,5 +1,3 @@
-# <a href="manuals"></a> Manuals
-
 Following sections will try to provide basic understanding on how the bindings layer works for high level operations. How to derive keys and how to build transactions at an API level.
 
 Its not the intention of this manuals to fully go into the understanding of the zcash protocol. For that, we recommend the [official protocol specification](https://zips.z.cash/protocol/protocol.pdf). Also, the [Api surface analysis](./Api-surface-analysis) section can help on getting some more knowledge.
