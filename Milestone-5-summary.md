@@ -77,7 +77,7 @@ The 2 above workflows makes use of lower level CI building blocks, called [re-us
 
 * [bindgen.yml](../blob/master/.github/workflows/bindgen.yml) - Generates the shared libraries for Linux and MacOS. It also generates the bindings and uploads the artifacts for the next CI jobs.
 
-* [docs.yml](../blob/master/.github/workflows/docs.yml) - This was intended to automatically publish the generated docs to a Github pages server. We had some issues regarding this by the way, see [automatic-code-docs generation](#-automatic-code-docs-generation) section for more info.
+* [docs.yml](../blob/master/.github/workflows/docs.yml) - This was intended to automatically publish the generated docs to a Github pages server. We had some issues regarding this by the way, see [automatic-code-docs generation](#--automatic-code-documentation-generation) section for more info.
 
 * [packages.yml](../blob/master/.github/workflows/packages.yml) - This uses the output artifacts from the `bindgen.yml` workflow as inputs. It builds the relevant packages and runs them with sample dummy applications. That ensures the entire import chain and shared library loading its not broken by i.e a change in the UniFFI way of generating bindings. It produces artifacts with the relevant packages ready to be published. There is more information about how we build packages in the [details-on-packaging](#-details-on-packaging) section.
 
