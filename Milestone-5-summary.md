@@ -70,18 +70,18 @@ The intention is to also provide a better debugging experience in case of proble
 
 The CI pipeline was designed in [Github workflows](../blob/master/.github/workflows). There are 2 main workflows:
 
-* [main.yml](../.github/workflows/main.yml) - This will trigger on each PR that is going to be merged in the `main` branch and after the merge. It builds and executes the entire test suite. Also, it simulates the package creation and runs the packages by automatically importing them from sample applications (built in flight) for both, Linux and MacOS for the x86_64 architecture.
-* [tag.yml](../.github/workflows/tag.yml) - This will trigger whenever a tag is pushed. It will assume that all the progress till such git `tag`  is OK , so it will just build the packages and publish them in the relevant package registries skipping the testing part. Tags should be only pushed from the `main` branch.
+* [main.yml](../blob/master/.github/workflows/main.yml) - This will trigger on each PR that is going to be merged in the `main` branch and after the merge. It builds and executes the entire test suite. Also, it simulates the package creation and runs the packages by automatically importing them from sample applications (built in flight) for both, Linux and MacOS for the x86_64 architecture.
+* [tag.yml](../blob/master/.github/workflows/tag.yml) - This will trigger whenever a tag is pushed. It will assume that all the progress till such git `tag`  is OK , so it will just build the packages and publish them in the relevant package registries skipping the testing part. Tags should be only pushed from the `main` branch.
 
 The 2 above workflows makes use of lower level CI building blocks, called [re-usable workflows](https://docs.github.com/en/actions/using-workflows/reusing-workflows) in the github CI jargon. We can think about this "reusable workflows" as functions calls, they expect some input arguments and they could even produce outputs. At the moment if this write, they are:
 
-* [bindgen.yml](../.github/workflows/bindgen.yml) - Generates the shared libraries for Linux and MacOS. It also generates the bindings and uploads the artifacts for the next CI jobs.
+* [bindgen.yml](../blob/master/.github/workflows/bindgen.yml) - Generates the shared libraries for Linux and MacOS. It also generates the bindings and uploads the artifacts for the next CI jobs.
 
-* [docs.yml](../.github/workflows/docs.yml) - This was intended to automatically publish the generated docs to a Github pages server. We had some issues regarding this by the way, see [automatic-code-docs generation](#-automatic-code-docs-generation) section for more info.
+* [docs.yml](../blob/master/.github/workflows/docs.yml) - This was intended to automatically publish the generated docs to a Github pages server. We had some issues regarding this by the way, see [automatic-code-docs generation](#-automatic-code-docs-generation) section for more info.
 
-* [packages.yml](../.github/workflows/packages.yml) - This uses the output artifacts from the `bindgen.yml` workflow as inputs. It builds the relevant packages and runs them with sample dummy applications. That ensures the entire import chain and shared library loading its not broken by i.e a change in the UniFFI way of generating bindings. It produces artifacts with the relevant packages ready to be published. There is more information about how we build packages in the [details-on-packaging](#-details-on-packaging) section.
+* [packages.yml](../blob/master/.github/workflows/packages.yml) - This uses the output artifacts from the `bindgen.yml` workflow as inputs. It builds the relevant packages and runs them with sample dummy applications. That ensures the entire import chain and shared library loading its not broken by i.e a change in the UniFFI way of generating bindings. It produces artifacts with the relevant packages ready to be published. There is more information about how we build packages in the [details-on-packaging](#-details-on-packaging) section.
 
-* [publish.yml](../.github/workflows/publish.yml) - This uses the output of `packages.yml` workflow as inputs. It just publish the previously built packages to the relevant package registries. It uses an exponential backoff retry based mechanism to avoid partial releases as much as possible.
+* [publish.yml](../blob/master/.github/workflows/publish.yml) - This uses the output of `packages.yml` workflow as inputs. It just publish the previously built packages to the relevant package registries. It uses an exponential backoff retry based mechanism to avoid partial releases as much as possible.
 
 In general, the CI uses caches for all the relevant parts that would require recurrent downloads and `cargo` caches. We think its fairly optimized, but that doesn't mean no more improvements are possible.
 
