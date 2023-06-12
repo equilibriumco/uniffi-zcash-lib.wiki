@@ -184,7 +184,7 @@ As indicated in the `README.md`, users can already [locally build their packages
      * This is currently needed for committing the swift package in the backing git repo.
 
    * `LANGUAGES` 
-     * This will indicate what are the target lanaguages for the `bindgen` CLI step. For this project, the value should be a comma separated list of langauges: `python,ruby,kotlin,swift`.
+     * This will indicate what are the target lanaguages for the `bindgen` CLI step. For this project, the value should be a comma separated list of languages: `python,ruby,kotlin,swift`.
    * `PYTHON_REGISTRY_URL` 
      * The of the target package index. For [Pypi](https://pypi.org/) production it should be `https://upload.pypi.org/legacy/`.
    * `PYTHON_REGISTRY_USERNAME` 
@@ -206,7 +206,7 @@ As indicated in the `README.md`, users can already [locally build their packages
    * `SWIFT_REGISTRY_TOKEN`
 
 2. Now we can "release the brakes" of the publish steps by setting this `dry-run` option to false, by just removing it from [here](../blob/8990991577d50b09f6c8a5e94dda203ec6950335/.github/workflows/tag.yml#L38).
-3. Add links to [README.md](../blob/main#-where-to-find-my-language-package-) whenever the first package publication happens, so users can directly download them and see version listing.
+3. Add language registry links to [README.md](../blob/main#-where-to-find-my-language-package-) whenever the first package publication happens, so users can directly download them and see version listing.
 4. Configure a place to drop code level documentation. This is something that needs to be configured. As commented in previous sections, the CLI already provides docs generation capabilities.
 
 
