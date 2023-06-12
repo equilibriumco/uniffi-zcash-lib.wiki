@@ -156,7 +156,7 @@ Probably it would be good to add a [changelog](https://keepachangelog.com/en/1.1
 
 #### <a href="manuals"></a> Manuals
 
-The [Manuals](../Manuals) needs to be evaluated. Our intention was to provide a basic understanding of the API bindings for:
+The [Manuals](Manuals) needs to be evaluated. Our intention was to provide a basic understanding of the API bindings for:
 
 * Key derivation
 * Unified key sets
