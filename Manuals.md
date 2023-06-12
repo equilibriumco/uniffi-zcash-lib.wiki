@@ -26,6 +26,12 @@ If its intended to interact with `Sapling` transactions, its needed to download 
 * Indicate the paths to the params files in runtime, by using the [local prover interface](../blob/master/lib/uniffi-zcash/src/zcash_proofs/prover.rs) , which is available in all binding generated languages.
 * Pass the bytes to the Indicate the paths to the params files in runtime, by using the [local prover interface](../blob/master/lib/uniffi-zcash/src/zcash_proofs/prover.rs) , which is available in all binding generated languages.
 
+## <a href="kotlin-notes"></a> Important Kotlin notes :warning: 
+
+`Kotlin` has some limitations regarding finalizers, which are responsible of freeing the objects in the Rust side of the allocations. An explicit destructor must be called `close()` on kotlin objects in order to not incurr in memory leaks. More information [here](https://mozilla.github.io/uniffi-rs/kotlin/lifetimes.html).
+
+In our examples, we are omitting this part for brevity.   
+
 ## <a href="key-derivation"></a> Key derivation
 
 ![image](https://github.com/eigerco/uniffi-zcash-lib/assets/5852187/d3cfcd40-4b5d-4325-a25b-536c0eae1ec1)
