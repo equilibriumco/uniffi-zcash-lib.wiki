@@ -595,24 +595,7 @@ The central idea of a wallet is being able to send and receive transactions, i.e
 
 As [ZIP-317](https://github.com/zcash/zips/blob/main/zip-0317.rst) introduces proportional fees, a high level of combinations for building transactions are available. This guide will focus on a basic, latest `Orchard` example, while other types and uses can be found in [integration tests](https://github.com/eigerco/uniffi-zcash-lib/blob/main/lib/uniffi-zcash/tests).
 
-Let's go through it step by step.
-
-1. To build a transaction, you need control over a wallet, i.e. you need to have "signature power", which means that you need access to a spending key.
-2. The core part of a transaction in Bitcoin is the [UTXO](https://www.investopedia.com/terms/u/utxo.asp) - in Zcash, it's a `note`. To build a `note`, according to the protocol, you need four parts:
-
-     * `value` : The value in `ZEC` you want to transfer.
-
-     * `nullifier` : Represents the commitment of a note, preventing double spending.
-
-     * `rseed` :  The [ZIP 212](https://zips.z.cash/zip-0212) seed randomness for a note.
-
-     * `address` : The address from which the note is sent.
-
-3. We need to get its commitment for inclusion in the merkle tree of the ledger.
-4. Merkle path rebuild with this commitment included, i.e. anchor creation.
-5. Finally build the transaction.
-
-Lets see the examples in code:
+Let's go through it step by step. Let's see the examples in code:
 
 <details>
   <summary>Python code</summary>
@@ -824,4 +807,19 @@ let sigHash: [UInt8] = Array(repeating: 0, count: 32)
 let transactionStruct = try! builder.build(keys: [orchardSK], sighash: sigHash)
 ```
 </details>
+
+1. To build a transaction, you need control over a wallet, i.e. you need to have "signature power", which means that you need access to a spending key.
+2. The core part of a transaction in Bitcoin is the [UTXO](https://www.investopedia.com/terms/u/utxo.asp) - in Zcash, it's a `note`. To build a `note`, according to the protocol, you need four parts:
+
+     * `value` : The value in `ZEC` you want to transfer.
+
+     * `nullifier` : Represents the commitment of a note, preventing double spending.
+
+     * `rseed` :  The [ZIP 212](https://zips.z.cash/zip-0212) seed randomness for a note.
+
+     * `address` : The address from which the note is sent.
+
+3. We need to get its commitment for inclusion in the merkle tree of the ledger.
+4. Merkle path rebuild with this commitment included, i.e. anchor creation.
+5. Finally build the transaction.
 
