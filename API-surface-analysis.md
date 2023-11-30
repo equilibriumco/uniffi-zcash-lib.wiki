@@ -1,4 +1,4 @@
-This wiki page is reserved for sharing all our knowledge about the most relevant parts of the Zcash [librustzcash](https://github.com/zcash/librustzcash) . Usually some analysis work is needed in order to proceed with later implementations. 
+This wiki page is reserved for sharing all our knowledge about the most relevant parts of the Zcash [librustzcash](https://github.com/zcash/librustzcash) library. Usually some analysis work is needed in order to proceed with later implementations. 
 
 ## Keys derivation
 
